@@ -1,8 +1,33 @@
-WTAP proof checks, 2026-12-21
+WTAP local proof checks, 2026-12-21
 Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
-Local Con-Ron comparison and NanoDa replay. Hosted verification is separate.
-The ten Challenge placeholders specify the declarations to be proved.
+Palomar verifier routines from https://github.com/PalomarRegistry/PalomarSubmission/tree/d066dabad07f4926a9cc6e51c0a69424d3305af0
+Local replay on the ten targets in comparator.json. No hosted result is claimed.
 
+Isolation and scope
+The Challenge was compiled separately under a fresh module name with only
+Lean and the approved package paths. No WTAP or CSLib Frontier search path
+was available to it. The comparison used the two exported declaration sets.
+The host disallows nested bubblewrap namespaces. Lake therefore ran on the
+exports with --inadvisably-no-sandbox under the existing workspace isolation.
+This run does not reproduce the hosted isolation or resource profile.
+
+Source checks
+Palomar lexical source checks {'schema_version': 1, 'module_required': True, 'maximum_lines': 10000, 'files_checked': 511}
+Lean headers accepted for 511 submitted source files
+Toolchain v4.37.0
+Mathlib alignment [{'revision': 'b19a33db3379b26e9dd8e640ee93c4f0548fca0a', 'toolchain': 'leanprover/lean4:v4.37.0'}]
+Palomar metadata Binary rounding for the weighted tree augmentation Cut LP source-based Apache-2.0 LICENSE
+Configured theorems 10
+Canonical packages ['Cli', 'LeanSearchClient', 'Qq', 'aesop', 'batteries', 'cslib', 'importGraph', 'mathlib', 'plausible', 'proofwidgets']
+Challenge size 23425 bytes 586 lines
+Advisory: exceeds preferred Challenge size
+Challenge dependencies approved at qualified trust because of CSLib.
+Challenge import closure, stopping at the pinned Lean toolchain
+Source files matching pinned Git blobs: 1579 {'LeanSearchClient': 4, 'Qq': 14, 'aesop': 132, 'batteries': 74, 'cslib': 13, 'importGraph': 42, 'mathlib': 1274, 'plausible': 13, 'proofwidgets': 13}
+Distinct direct toolchain module dependencies: 208
+No local helper or unapproved package imports
+
+Build from fresh WTAP sources, reusing compiled pinned dependencies
 lake build Challenge Solution
 info: Solution.lean:280:0: 'TreeAugmentation.binary_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Solution.lean:281:0: 'TreeAugmentation.analytic_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -15,21 +40,28 @@ info: Solution.lean:287:0: 'TreeAugmentation.compact_gap' depends on axioms: [pr
 info: Solution.lean:288:0: 'TreeAugmentation.binary_rounder' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Solution.lean:289:0: 'TreeAugmentation.weighted_tree_augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (6515 jobs).
+The ten placeholder warnings are confined to the comparison statements in Challenge.lean.
+The two additional modules Analytic and Uniform.Frontier.BinaryOptima also built.
 
-Challenge import closure, stopping at the pinned Lean toolchain
-Source files matching pinned Git blobs: 1579 {'LeanSearchClient': 4, 'Qq': 14, 'aesop': 132, 'batteries': 74, 'cslib': 13, 'importGraph': 42, 'mathlib': 1274, 'plausible': 13, 'proofwidgets': 13}
-Distinct direct toolchain module dependencies: 208
-No local helper or unapproved package imports
-
-Palomar export targets and SHA-256 digests
+Exports with the Palomar targets in toolchain order
+Each export includes ten theorems, three standard axioms, four quotient
+declarations and 26 kernel primitive targets. Sizes are bytes followed by SHA-256.
 challenge.ndjson 40991426 bytes 8aa6bbdb987bd16f3176f86c0d951c11fb51a559389f26a7c27d50c08c1dcb2e
-Export Solution 43 targets including kernel primitives
 solution.ndjson 328737882 bytes 45115cf15223c08b9e2355f4b2053781a4f17cea49a13066018be3d6cfd6758c
+After the clean rebuild both exports were byte-for-byte identical.
 
-Con-Ron comparison
-Stage compare
+Lake comparator and required Con-Ron replay
+Lake Comparator accepted nested sandbox False
+compare_statements success
+check_axioms success
+Lean default kernel success
+judge passed
+Stage conron
 con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
-con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 46490 declarations (--verified)
+conron passed
+
+Separate Con-Ron comparison of the two exports
 con-ron: accepted 9432 declarations, 10 axioms justified by the solution solution.ndjson (46490 declarations accepted) (--verified)
 con-ron: theorem TreeAugmentation.compact_rounding justified by the solution
 con-ron: theorem TreeAugmentation.compact_gap justified by the solution
@@ -41,15 +73,14 @@ con-ron: theorem TreeAugmentation.analytic_gap justified by the solution
 con-ron: theorem TreeAugmentation.strict_barrier justified by the solution
 con-ron: theorem TreeAugmentation.table_rounding justified by the solution
 con-ron: theorem TreeAugmentation.table_gap justified by the solution
-compare passed
+
+Lean4Lean
+checked 46487 declarations
+lean4lean passed
 
 NanoDa
-Stage nanoda
 axiom propext {a b : Prop} : Iff a b → Eq a b
-
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
-
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
-
 Checked 48380 declarations with no errors
 nanoda passed
