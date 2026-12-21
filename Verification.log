@@ -1,34 +1,55 @@
-Local replay with mirrors of the pinned dependencies.
-The eight Challenge placeholders define the comparison targets.
+WTAP proof checks, 2026-12-21
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Local Con-Ron comparison and NanoDa replay. Hosted verification is separate.
+The ten Challenge placeholders specify the declarations to be proved.
 
-info: Solution.lean:174:0: 'TreeAugmentation.binary_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:175:0: 'TreeAugmentation.analytic_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:176:0: 'TreeAugmentation.analytic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:177:0: 'TreeAugmentation.strict_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:178:0: 'TreeAugmentation.table_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:179:0: 'TreeAugmentation.table_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:180:0: 'TreeAugmentation.compact_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Solution.lean:181:0: 'TreeAugmentation.compact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (6105 jobs).
-con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
-con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+lake build Challenge Solution
+info: Solution.lean:280:0: 'TreeAugmentation.binary_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:281:0: 'TreeAugmentation.analytic_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:282:0: 'TreeAugmentation.analytic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:283:0: 'TreeAugmentation.strict_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:284:0: 'TreeAugmentation.table_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:285:0: 'TreeAugmentation.table_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:286:0: 'TreeAugmentation.compact_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:287:0: 'TreeAugmentation.compact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:288:0: 'TreeAugmentation.binary_rounder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:289:0: 'TreeAugmentation.weighted_tree_augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6515 jobs).
+
+Challenge import closure, stopping at the pinned Lean toolchain
+Source files matching pinned Git blobs: 1579 {'LeanSearchClient': 4, 'Qq': 14, 'aesop': 132, 'batteries': 74, 'cslib': 13, 'importGraph': 42, 'mathlib': 1274, 'plausible': 13, 'proofwidgets': 13}
+Distinct direct toolchain module dependencies: 208
+No local helper or unapproved package imports
+
+Palomar export targets and SHA-256 digests
+challenge.ndjson 40991426 bytes 8aa6bbdb987bd16f3176f86c0d951c11fb51a559389f26a7c27d50c08c1dcb2e
+Export Solution 43 targets including kernel primitives
+solution.ndjson 328737882 bytes 45115cf15223c08b9e2355f4b2053781a4f17cea49a13066018be3d6cfd6758c
 
 Con-Ron comparison
-con-ron: accepted 9070 declarations, 8 axioms justified by the solution solution.ndjson (34226 declarations accepted) (--verified)
+Stage compare
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 9432 declarations, 10 axioms justified by the solution solution.ndjson (46490 declarations accepted) (--verified)
 con-ron: theorem TreeAugmentation.compact_rounding justified by the solution
 con-ron: theorem TreeAugmentation.compact_gap justified by the solution
+con-ron: theorem TreeAugmentation.weighted_tree_augmentation justified by the solution
+con-ron: theorem TreeAugmentation.binary_rounder justified by the solution
 con-ron: theorem TreeAugmentation.binary_rounding justified by the solution
 con-ron: theorem TreeAugmentation.analytic_rounding justified by the solution
 con-ron: theorem TreeAugmentation.analytic_gap justified by the solution
 con-ron: theorem TreeAugmentation.strict_barrier justified by the solution
 con-ron: theorem TreeAugmentation.table_rounding justified by the solution
 con-ron: theorem TreeAugmentation.table_gap justified by the solution
-
-Lean4Lean
-checked 34223 declarations
+compare passed
 
 NanoDa
+Stage nanoda
 axiom propext {a b : Prop} : Iff a b → Eq a b
+
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
 axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
-Checked 35879 declarations with no errors
+
+Checked 48380 declarations with no errors
+nanoda passed
