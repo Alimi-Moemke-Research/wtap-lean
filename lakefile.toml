@@ -38,3 +38,9 @@ name = "QuarticBound"
 
 [[lean_lib]]
 name = "Taper"
+
+[[lean_lib]]
+name = "Cert"
+
+[[lean_lib]]
+name = "Run"

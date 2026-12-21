@@ -4,6 +4,8 @@
   "theorem_names": [
     "TreeAugmentation.compact_rounding",
     "TreeAugmentation.compact_gap",
+    "TreeAugmentation.weighted_tree_augmentation",
+    "TreeAugmentation.binary_rounder",
     "TreeAugmentation.binary_rounding",
     "TreeAugmentation.analytic_rounding",
     "TreeAugmentation.analytic_gap",

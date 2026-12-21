@@ -1,6 +1,9 @@
 module
 
 public import Std
+public import Cslib.Computability.Encoding.Basic
+public import Cslib.Computability.Machines.Turing.MultiTape.Plumbing.Tidy.Defs
+public import Run.Optimize
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.Real
@@ -20,6 +23,8 @@ distribution with all marginal bounds. The barrier applies to that
 certificate family. A second certificate gives the factor 185998001/100000000. Its fixed
 integer data and all supporting-line tests are checked in Lean's kernel.
 The general table theorems below cover a separate quadratic test.
+The final two theorems cover the polynomial-time rounder and the full
+approximation algorithm, including infeasibility detection.
 -/
 @[expose] public section
 noncomputable section
@@ -171,6 +176,107 @@ theorem strict_barrier {g μ k : ℝ} {Y : ℝ → ℝ → ℝ} (h : Conditions 
 end TreeAugmentation
 end
 
+namespace TreeAugmentation
+
+/-! ## Uniform bit complexity
+
+Each of the next two statements fixes one machine before the instance is
+quantified. Only a bit string is passed to the machine. The graph and
+feasibility hypotheses specify on which encodings we require correctness.
+-/
+namespace BitModel
+
+/-- On every bit string of length N, both time and work space are bounded
+by c (N + 1)^d. The deterministic multitape machine cleans up its work
+tapes within the same bounds. -/
+def Polynomial (f : List Bool → List Bool) : Prop :=
+  ∃ c d : ℕ, Turing.MultiTapeTM.ComputableTidilyInTimeAndSpaceOfLength
+    f Cslib.Encoding.encBits Cslib.Encoding.encBits
+    (fun N => c * (N + 1) ^ d) (fun N => c * (N + 1) ^ d)
+
+def unary (n : ℕ) := List.replicate n true ++ [false]
+def digits (n : ℕ) := n.log2 + 1
+def word (k v : ℕ) := List.ofFn (fun j : Fin k => v.testBit j.val)
+def field (v : ℕ) := unary (digits v) ++ word (digits v) v
+
+/-- Encode a nonnegative rational by two length-prefixed binary fields. -/
+def rational (q : ℚ) := field q.num.natAbs ++ field q.den
+
+def pair {n : ℕ} (a : Bool → Fin n) :=
+  word (digits n) (a false).val ++ word (digits n) (a true).val
+
+def join {n : ℕ} (f : Fin n → List Bool) := (List.ofFn f).flatten
+
+/-- Unary counts, then the tree edges, then each link with its rational
+label. Endpoints take a fixed number of bits, least significant bit first. -/
+def input {n e l : ℕ} (T : Fin e → Bool → Fin n) (links : Fin l → Bool → Fin n)
+    (q : Fin l → ℚ) : List Bool :=
+  unary n ++ unary e ++ unary l ++ join (fun j => pair (T j)) ++
+    join (fun j => pair (links j) ++ field (q j).num.natAbs ++ field (q j).den)
+
+def costs {l : ℕ} (c : Fin l → ℚ) := join fun j => rational (c j)
+
+/-- One bit per original link in increasing index order. -/
+def mask {l : ℕ} (S : Finset (Fin l)) := List.ofFn (fun j : Fin l => decide (j ∈ S))
+
+end BitModel
+
+private theorem mask_eq {l : ℕ} (S : Finset (Fin l)) :
+    WTAP.Time.mask (WTAP.Time.outLab l) S = BitModel.mask S := by
+  let : DecidableEq (Fin l) := fun i j => Classical.propDecidable (i = j)
+  rw [WTAP.Time.mask, WTAP.Frontier.Raw.ofFn_outLab (fun j => decide (j ∈ S)), BitModel.mask]
+  apply congrArg (fun f : Fin l → Bool => List.ofFn f)
+  funext j
+  apply Bool.eq_iff_iff.mpr
+  simp only [decide_eq_true_eq]
+
+/-- The rounder reads the tree and links labelled with a feasible rational
+Cut LP vector, followed by the costs. It returns an augmentation on the
+original links, with no restriction on the degrees of the input tree. -/
+theorem binary_rounder :
+    ∃ round : List Bool → List Bool, BitModel.Polynomial round ∧
+      ∀ (n e l : ℕ) (T : Fin e → Bool → Fin n) (links : Fin l → Bool → Fin n)
+        (x c : Fin l → ℚ), Tree T → Feasible T links (fun i => (x i : ℝ)) →
+        (∀ i, 0 ≤ c i) →
+        ∃ S, round (BitModel.input T links x ++ BitModel.costs c) = BitModel.mask S ∧
+          Safe T links S ∧ (∑ i ∈ S, (c i : ℝ)) ≤
+            185998001/100000000 * ∑ i, (c i : ℝ) * (x i : ℝ) := by
+  obtain ⟨f,htime,hf⟩ := WTAP.Compact.binary_rounder
+  refine ⟨f,htime,?_⟩
+  intro n e l T links x c ht hx hc
+  let I : WTAP.Time.Input := ⟨n,e,l,T,links,x,⟨ht.1,ht.2.1,ht.2.2⟩,toCut hx⟩
+  obtain ⟨S,heq,hs,hbound⟩ := hf I c hc
+  exact ⟨S,heq.trans (mask_eq S),hs,hbound⟩
+
+/-- The full algorithm reads only the tree, links and nonnegative rational
+costs. Failure is exact. On success the output mask meets the stated bound
+against every feasible real Cut LP vector and every augmentation. -/
+theorem weighted_tree_augmentation :
+    ∃ algorithm : List Bool → List Bool, BitModel.Polynomial algorithm ∧
+      ∀ (n e l : ℕ) (T : Fin e → Bool → Fin n) (links : Fin l → Bool → Fin n)
+        (c : Fin l → ℚ), Tree T → (∀ i, 0 ≤ c i) →
+        (algorithm (BitModel.input T links c) = [false] ↔ ¬ ∃ S, Safe T links S) ∧
+        ((∃ S, algorithm (BitModel.input T links c) = true :: BitModel.mask S ∧
+          Safe T links S ∧
+          (∀ z, Feasible T links z →
+            (∑ i ∈ S, (c i : ℝ)) ≤ 185998001/100000000 * ∑ i, (c i : ℝ) * z i) ∧
+          (∀ A, Safe T links A →
+            (∑ i ∈ S, (c i : ℝ)) ≤ 185998001/100000000 * ∑ i ∈ A, (c i : ℝ))) ∨
+         (algorithm (BitModel.input T links c) = [false] ∧ (¬ ∃ S, Safe T links S) ∧
+           (¬ ∃ z, Feasible T links z))) := by
+  obtain ⟨f,htime,hf⟩ := WTAP.Compact.weighted_tree_augmentation
+  refine ⟨f,htime,?_⟩
+  intro n e l T links c ht hc
+  let I : WTAP.Frontier.Optimize.Instance := ⟨n,e,l,T,links,c,⟨ht.1,ht.2.1,ht.2.2⟩,hc⟩
+  obtain ⟨hfail,hout⟩ := hf I
+  refine ⟨hfail,?_⟩
+  rcases hout with ⟨S,heq,hs,hfrac,hint⟩ | ⟨heq,hno,hcut⟩
+  · exact Or.inl ⟨S,heq.trans (congrArg (List.cons true) (mask_eq S)),hs,
+      fun z hz => hfrac z (toCut hz),hint⟩
+  · exact Or.inr ⟨heq,hno,fun ⟨z,hz⟩ => hcut ⟨z,toCut hz⟩⟩
+
+end TreeAugmentation
+
 #print axioms TreeAugmentation.binary_rounding
 #print axioms TreeAugmentation.analytic_rounding
 #print axioms TreeAugmentation.analytic_gap
@@ -179,3 +285,5 @@ end
 #print axioms TreeAugmentation.table_gap
 #print axioms TreeAugmentation.compact_rounding
 #print axioms TreeAugmentation.compact_gap
+#print axioms TreeAugmentation.binary_rounder
+#print axioms TreeAugmentation.weighted_tree_augmentation

@@ -5,7 +5,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 lake build Solution Challenge
 mapfile -t names < <(python3 -c 'import json; print(*json.load(open("comparator.json"))["theorem_names"],sep="\n")')
-test "${#names[@]}" -eq 8
+test "${#names[@]}" -eq 10
 lake env leanexport Solution -- "${names[@]}" > "$work/solution.ndjson"
 lake env leanexport Challenge -- "${names[@]}" > "$work/challenge.ndjson"
 con-ron --verified --compare "$work/challenge.ndjson" "$work/solution.ndjson"

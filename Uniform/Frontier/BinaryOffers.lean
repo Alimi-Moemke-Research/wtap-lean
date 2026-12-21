@@ -6,7 +6,6 @@ public import Uniform.Frontier.BinaryShared
 
 @[expose] public section
 
-
 /-!
 # Shared purchases from binary envelope tests
 
@@ -165,17 +164,19 @@ private theorem intensity (hx : ∀ l, 0 ≤ x l) (old : WTAP.Law L)
     · exact h₀ ⟨e,mem_filter.mpr ⟨mem_univ _,hj,he⟩⟩
     · exact h₁ ⟨e,mem_filter.mpr ⟨mem_univ _,hj,he⟩⟩
 
-/-- All edge gains are realized simultaneously. A single envelope test
-per edge and compatibility across each fresh link suffice. -/
-theorem of_tests (hx : ∀ l, 0 ≤ x l) {g : ℝ} (hg : 0 ≤ g) (side : E → Side g)
+/-- The joint linear program needs the actual conditional offers, before
+the local decomposition turns them into a distribution. -/
+theorem offers_of_tests (hx : ∀ l, 0 ≤ x l) {g : ℝ} (hg : 0 ≤ g) (side : E → Side g)
     (hcomp : ∀ l, A.birth l = v → ∀ e f, A.w l false e ≠ 0 → A.w l true f ≠ 0 →
       Compatible (side e) (side f))
     {G : E → ℕ → ℝ → ℝ}
     (htest : ∀ e d, d ∈ Set.Icc (0:ℝ) 1 →
-      Test (side e) (load (Joint.paths (path A) A.birth v) (fun i => x i.val) e) d (G e v.val d))
-    (hdeg : (univ.filter fun e => T.src e = v).card ≤ 2) :
-    SharedStep (path A) (Joint.allow A.birth) (Joint.J A.birth x g) G v.val := by
-  refine sharedStep v A hdeg hx ?_
+      Test (side e) (load (Joint.paths (path A) A.birth v) (fun i => x i.val) e) d (G e v.val d)) :
+    ∀ old : WTAP.Law L, Uses old (Joint.allow A.birth v.val) →
+      ∃ z : Joint.Fresh A.birth v → Finset L → ℝ,
+        Offers (Joint.paths (path A) A.birth v) (fun i => x i.val)
+          old.p (Orders.missing old (path A)) z g
+          (fun e => G e v.val (old.miss (path A) e)) := by
   intro old hused
   let δ := fun e => G e v.val (old.miss (path A) e)
   have ht (e : E) : Test (side e) (allFresh v A x e) (old.miss (path A) e) (δ e) :=
@@ -188,6 +189,18 @@ theorem of_tests (hx : ∀ l, 0 ≤ x l) {g : ℝ} (hg : 0 ≤ g) (side : E → 
   have h := (ht e).cap (he.ge) (old.miss_le_one _ _)
   rw [he,zero_mul] at h
   exact h
+
+/-- All edge gains are realized simultaneously. A single envelope test
+per edge and compatibility across each fresh link suffice. -/
+theorem of_tests (hx : ∀ l, 0 ≤ x l) {g : ℝ} (hg : 0 ≤ g) (side : E → Side g)
+    (hcomp : ∀ l, A.birth l = v → ∀ e f, A.w l false e ≠ 0 → A.w l true f ≠ 0 →
+      Compatible (side e) (side f))
+    {G : E → ℕ → ℝ → ℝ}
+    (htest : ∀ e d, d ∈ Set.Icc (0:ℝ) 1 →
+      Test (side e) (load (Joint.paths (path A) A.birth v) (fun i => x i.val) e) d (G e v.val d))
+    (hdeg : (univ.filter fun e => T.src e = v).card ≤ 2) :
+    SharedStep (path A) (Joint.allow A.birth) (Joint.J A.birth x g) G v.val := by
+  exact sharedStep v A hdeg hx (offers_of_tests v A hx hg side hcomp htest)
 
 #print axioms of_tests
 

@@ -62,13 +62,10 @@ private theorem Pass.grid {d : Params} {ys : Potentials d} {ps : All d}
   exact closed_interval hd hy hw₀ hp₀ hv' hmid hrate (hzero i) tested
     (min_le_right _ _) hcM singleton q r a hl hu' hr ha he
 
-theorem complete {d : Params} {ys : Potentials d} {ps : All d} (hd : Base d)
+theorem valid_table {d : Params} {ys : Potentials d} {ps : All d} (hd : Base d)
     (hb : boundaries d ys) (hc : ∀ i : Fin d.Q, curveCheck d (ys i) = true)
     (hr : ∀ b : Nat, ∀ h : b < d.B, Ready d ys b (ps b (Nat.zero_le _) (by simpa using h)).val) :
-    BinaryExpansion.BinaryRounding (make d ps ys).factor := by
-  suffices h : (make d ps ys).Valid Sharp.exactGrid by
-    intro m E L _ _
-    exact (Sharp.of_valid h).binary
+    (make d ps ys).Valid Sharp.exactGrid := by
   refine ⟨valid_shape d ps ys hb,header d ps ys hb,?_⟩
   intro i hi b hbi s
   have hi' : i < d.Q := by simpa [make] using hi
@@ -110,6 +107,13 @@ theorem complete {d : Params} {ys : Potentials d} {ps : All d} (hd : Base d)
     · change D.pay b true = _
       simp only [Data.pay,hrow,Profile.unpack,ite_true]
       rw [show d.B+1-b = d.B-b+1 by omega]
+
+theorem complete {d : Params} {ys : Potentials d} {ps : All d} (hd : Base d)
+    (hb : boundaries d ys) (hc : ∀ i : Fin d.Q, curveCheck d (ys i) = true)
+    (hr : ∀ b : Nat, ∀ h : b < d.B, Ready d ys b (ps b (Nat.zero_le _) (by simpa using h)).val) :
+    BinaryExpansion.BinaryRounding (make d ps ys).factor := by
+  intro m E L _ _
+  exact (Sharp.of_valid (valid_table hd hb hc hr)).binary
 
 end WTAP.Taper
 
