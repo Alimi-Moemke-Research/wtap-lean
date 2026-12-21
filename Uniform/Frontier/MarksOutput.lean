@@ -33,10 +33,10 @@ theorem collect_time : ComputableInPolyTime collect (encList (encList cellEnc))
 theorem output_time : ComputableInPolyTime output problemEnc (encList taggedEnc) :=
   collect_time.comp program_time
 
-private def enumeration {n : ℕ} (size : Fin n → ℕ) : List (Σ i, Fin (size i)) :=
+def enumeration {n : ℕ} (size : Fin n → ℕ) : List (Σ i, Fin (size i)) :=
   (List.finRange n).flatMap fun i => (List.finRange (size i)).map (Sigma.mk i)
 
-private theorem listed {n : ℕ} (size : Fin n → ℕ) :
+theorem listed {n : ℕ} (size : Fin n → ℕ) :
     (enumeration size).Nodup ∧ ∀ i, i ∈ enumeration size := by
   constructor
   · rw [enumeration,List.nodup_flatMap]
@@ -52,7 +52,7 @@ private theorem listed {n : ℕ} (size : Fin n → ℕ) :
     exact List.mem_flatMap.mpr ⟨i,List.mem_finRange i,
       List.mem_map.mpr ⟨j,List.mem_finRange j,rfl⟩⟩
 
-private theorem label {X : Type} [Fintype X] (xs : List X)
+theorem label {X : Type} [Fintype X] (xs : List X)
     (hx : xs.Nodup ∧ ∀ x, x ∈ xs) :
     ∃ e : Fin (Fintype.card X) ≃ X, List.ofFn e = xs := by
   let e := Equiv.ofBijective xs.get ⟨List.nodup_iff_injective_get.mp hx.1,

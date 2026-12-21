@@ -1,6 +1,8 @@
 module
 
 public import Uniform.Frontier.TCutProof
+public meta import Uniform.Frontier.TCutProgram
+public meta import Uniform.Frontier.TCutProof
 
 @[expose] public section
 

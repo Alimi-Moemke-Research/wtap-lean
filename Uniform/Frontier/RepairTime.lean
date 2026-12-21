@@ -1,5 +1,6 @@
 module
 
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Captured
 public import Uniform.Frontier.Repair
 
 @[expose] public section

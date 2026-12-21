@@ -13,10 +13,10 @@ the new coordinates, and the original costs form a separate suffix.
 namespace WTAP.Frontier.Optimize
 open WTAP.Time Raw
 
-private def writeEnds (n : ℕ) (p : Ends) : Tape :=
+def writeEnds (n : ℕ) (p : Ends) : Tape :=
   word (digits n) p.1 ++ word (digits n) p.2
 
-private def writeRat (q : ℚ) : Tape :=
+def writeRat (q : ℚ) : Tape :=
   field q.num.natAbs ++ field q.den
 
 def pack (z : Raw.Data × List ℚ) : Tape :=

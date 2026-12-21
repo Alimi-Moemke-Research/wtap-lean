@@ -1,6 +1,8 @@
 module
 
 public import Uniform.Frontier.ActiveVectorTime
+public meta import Uniform.Frontier.ActiveVectorTime
+public meta import Uniform.Frontier.TCutAnswer
 
 @[expose] public section
 
@@ -81,7 +83,7 @@ def run (q : Query) : Option Vector := (screen q).elim (finish q) some
 
 -- Half of each edge in a triangle passes all ordinary cover rows but
 -- violates the odd row of the complete three-element set.
-private def triangle : Input :=
+def triangle : Input :=
   (3,[[true,true,false],[true,false,true],[false,true,true]],[[1,0,0],[0,1,0],[0,0,1]])
 #guard run (triangle,2,[1,1,1]) == some (-4,[2,2,2])
 #guard run (triangle,2,[2,2,0]) == none

@@ -16,7 +16,7 @@ open WTAP.Time Trimming RowCalc Turing.MultiTapeTM ComputableInPolyTime BinaryEn
 abbrev CapArgs := Sharing.Job × Data × List ℕ
 abbrev capArgsEnc := encProd Sharing.jobEnc (encProd dataEnc (encList encNat))
 
-private def residual (m y u req a q : ℕ) :=
+def residual (m y u req a q : ℕ) :=
   m - (y+a - (u+req+(y-(q+m))))
 
 def capOn (z : Sharing.Job) (r : Data) (ms : List ℕ) (e : ℕ) :=

@@ -13,9 +13,9 @@ the suffix whose factors multiply that entry in the recursive specification.
 namespace WTAP.Frontier.Active
 open WTAP.Time Decomp Separator Turing.MultiTapeTM ComputableInPolyTime
 
-private def multiplier (xs : List Entry) : ℤ := (xs.map fun e => e.2.2).prod
+def multiplier (xs : List Entry) : ℤ := (xs.map fun e => e.2.2).prod
 
-private def weighted (p : ℕ) (xs : List Entry) : List (Tape × ℤ) :=
+def weighted (p : ℕ) (xs : List Entry) : List (Tape × ℤ) :=
   (xs.zipIdx.map fun r => (r.1.1.take p,r.1.2.1 * multiplier (xs.take r.2))).reverse
 
 def finish (p : ℕ) (x : Point) (xs : List Entry) : Purchase.Output :=

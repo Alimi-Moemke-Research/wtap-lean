@@ -1,5 +1,6 @@
 module
 
+public import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat.ListProd
 public import Uniform.Frontier.Grid
 
 @[expose] public section

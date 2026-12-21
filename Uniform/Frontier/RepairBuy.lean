@@ -1,5 +1,6 @@
 module
 
+public import CslibFrontier.Foundations.Data.List.Lookup
 public import Uniform.Frontier.Repair
 public import Uniform.Frontier.RealRepair
 

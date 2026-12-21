@@ -11,18 +11,32 @@ For every nonnegative objective this gives an augmentation of cost at most
 
 [Challenge](Challenge.lean) · [Solution](Solution.lean) · [Local comparison](Verification.log) · [Citation](CITATION.cff)
 
-## Two proof snapshots
+## Polynomial running time
 
-* The [main branch](https://github.com/Alimi-Moemke-Research/wtap-lean/tree/main) is the
-  self-contained Palomar project. Its [eight statements](comparator.json) cover
-  the marginal and cost bounds and the supporting results below.
-* The [full-proof branch](https://github.com/Alimi-Moemke-Research/wtap-lean/tree/full-proof)
-  also contains the [polynomial-time algorithm](https://github.com/Alimi-Moemke-Research/wtap-lean/blob/full-proof/Algorithm/Run/Optimize.lean).
-  Its separate machine theorems include exact LP optimization, binary rounding and
-  output selection for nonnegative rational costs. These two statements are
-  outside the eight-statement comparison.
+For nonnegative rational costs, Lean proves a deterministic polynomial-time
+1.85998001 approximation. Both [machine statements](Challenge.lean) fix
+a single multitape Turing machine before the instance. The constants $c,d$
+in the bound $c(N+1)^d$ on time and work space are uniform over all bit
+strings of length $N$. The machine returns its heads and work tapes to the
+clean configuration specified by CSLib.
 
-The eight deliberate holes in the Challenge specify the targets for comparison.
+* **weighted_tree_augmentation** takes only a labelled tree, indexed links
+  and nonnegative rational costs. It reports failure exactly when no
+  augmentation exists. In that case the Cut LP is infeasible as well.
+  On success the output is a success bit and a mask of the original links.
+  The chosen augmentation costs at most 1.85998001 times the cost of
+  every feasible real Cut vector and of every augmentation.
+* **binary_rounder** takes the tree and links with a feasible rational
+  Cut vector, followed by the costs. It returns an augmentation mask with
+  the same bound relative to that vector. The input tree may have any degree.
+
+The proof covers exact LP optimization, reduction to a binary tree, the
+two-chain allocation, conditional purchases, support compression and
+selection of a cheapest supported outcome. The [machine proof guide](Run/README.md)
+explains why the bit lengths stay polynomial. The theorems make no claim
+of strong polynomiality.
+
+The ten deliberate holes in the Challenge specify the targets for comparison.
 The Solution and its dependencies contain no proof holes. The proofs use only
 `propext`, `Classical.choice` and `Quot.sound`. Minor improvements to the factor are
 possible with larger numerical tables. We omit the refinement of less than 0.0008
@@ -115,8 +129,11 @@ the formal proof independently of the manuscript.
 The statement uses the original tree cuts directly. There is no assumption of
 an LP optimum, a degree bound or an externally certified table in either compact
 theorem. The two general table statements have an explicit acceptance hypothesis.
-The computational complexity statements on the full-proof branch use rational
-input data. The real-vector bounds above are purely mathematical.
+The computational complexity statements use rational input data.
+The Challenge defines the encoding and the tree cuts independently. Its
+machine predicate uses canonical CSLib, a qualified statement dependency
+under Palomar's policy. The proof uses CSLib Frontier. The [Solution](Solution.lean)
+proves that the two machine outputs agree with the specified bit encodings.
 
 AI assistance included mathematical exploration, the search for numerical
 certificates, Lean proof development, the module port, preparation of the
@@ -134,8 +151,8 @@ lake build Solution Challenge
 ```
 
 Lean 4.37.0 and the dependency revisions are pinned. The Challenge intentionally
-produces eight placeholder warnings. To export both modules and compare the
-eight theorems, run `bash verify.sh` with `leanexport`, Con-Ron and Lean4Lean
+produces ten placeholder warnings. To export both modules and compare the
+ten theorems, run `bash verify.sh` with `leanexport`, Con-Ron and Lean4Lean
 on the path. Set `WTAP_NANODA=1` to include `nanoda_bin`.
 [Verification.log](Verification.log) records the local replay of these exact
 Lean sources. The registry performs its own build and comparison.

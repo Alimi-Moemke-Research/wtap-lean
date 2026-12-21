@@ -14,9 +14,9 @@ success bit distinguishes an empty mask from an infeasibility report.
 namespace WTAP.Frontier.Optimize
 open WTAP.Time Turing.MultiTapeTM ComputableInPolyTime
 
-private def request (z : Raw.Data × (Bool × List ℚ)) := (z.1,z.2.2)
+def request (z : Raw.Data × (Bool × List ℚ)) := (z.1,z.2.2)
 
-private def success (round : Tape → Tape) :=
+def success (round : Tape → Tape) :=
   (fun x : Tape => true :: x) ∘ (Cost.weighted round ∘ (pack ∘ request))
 
 def dispatch (round : Tape → Tape) (z : Raw.Data × (Bool × List ℚ)) : Tape :=

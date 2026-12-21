@@ -19,7 +19,7 @@ theorem support_ofFn {m : ℕ} (f : Fin m → ℕ) :
     support (List.ofFn f) = (univ.filter fun i => 0 < f i).card := by
   simp [support,List.countP_ofFn]
 
-private def right (r : List ℕ) := (ends r).toFinset.erase 0
+def right (r : List ℕ) := (ends r).toFinset.erase 0
 
 private theorem right_card (r : List ℕ) : (right r).card ≤ support r := by
   let S := univ.filter (fun i : Fin r.length => 0 < r.get i)

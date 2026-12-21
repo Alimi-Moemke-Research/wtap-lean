@@ -1,6 +1,7 @@
 module
 
 public import Uniform.Frontier.Linear
+public meta import Uniform.Frontier.Linear
 
 @[expose] public section
 
