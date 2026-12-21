@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the version of the Lean proof you used."
+title: "Binary rounding for the weighted tree augmentation Cut LP"
+type: software
+authors:
+  - family-names: "Alimi"
+    given-names: "Morteza"
+  - family-names: "Byrka"
+    given-names: "Jarosław"
+    orcid: "https://orcid.org/0000-0002-3387-0913"
+  - family-names: "Mömke"
+    given-names: "Tobias"
+    orcid: "https://orcid.org/0000-0002-2509-6972"
+license: Apache-2.0
+repository-code: "https://github.com/Alimi-Moemke-Research/wtap-lean"
+abstract: >-
+  We formalize in Lean 4 that the ordinary Cut LP for weighted tree augmentation
+  has integrality gap at most 1.85998001 on arbitrary finite trees. For every
+  feasible real vector one distribution on augmentations bounds all link
+  marginals simultaneously and gives the same cost factor for every nonnegative
+  objective. The fixed numerical certificate is proved using only the three
+  standard Lean axioms.
+  Jarosław Byrka was supported by Polish National Science Centre grant
+  2020/39/B/ST6/01641. We thank Fabrizio Grandoni and Nathan Klein for
+  valuable discussions that initiated our interest in the Cut LP for WTAP.
+keywords:
+  - weighted tree augmentation
+  - Cut LP
+  - integrality gap
+  - approximation algorithms
+  - Lean 4

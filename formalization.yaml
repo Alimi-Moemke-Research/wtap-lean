@@ -1,0 +1,70 @@
+version: v0.4
+project:
+  name: Binary rounding for the weighted tree augmentation Cut LP
+  authors: ["Morteza Alimi", "Jarosław Byrka", "Tobias Mömke"]
+  responsible_maintainers: ["Tobias Mömke"]
+  license: Apache-2.0
+  description: >-
+    The ordinary Cut LP for weighted tree augmentation has integrality gap
+    at most 1.85998001 on unrestricted finite trees. Every feasible real
+    vector admits a single distribution on augmentations that bounds each
+    link marginal by this factor times its fractional value. This gives
+    a cost bound for every nonnegative objective. Lean verifies the fixed
+    integer certificate using only its three standard axioms. We also prove
+    a general binary rounding theorem, a quartic bound of 47/25, a strict
+    7/4 barrier for the scalar conditions and soundness of a separate
+    quadratic test for arbitrary integer tables.
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: [90C27, 05C85, 03B35]
+sources:
+  - title: Binary rounding for the weighted tree augmentation Cut LP
+    authors: ["Morteza Alimi", "Jarosław Byrka", "Tobias Mömke"]
+    type: paper
+    relationship: formalizes
+    location: Unpublished manuscript, binary expansion, conditional offers, activation intervals and the strict barrier
+    note: This project verifies the 1.85998001 certificate in full. The sharper numerical calculation is separate.
+  - title: The Cut LP for Weighted Tree Augmentation Has Integrality Gap Below Two
+    type: paper
+    relationship: adapts
+    location: Unpublished manuscript, version 46, sections 4.3–4.5, elementary scalar bound
+    note: We replace the quadratic potential by a quartic and prove the resulting inequalities in Lean.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Mathlib, CSLib Frontier, leanexport, Con-Ron, Lean4Lean and NanoDa
+      prompting_notes: >-
+        AI assistance included development of the rounding argument,
+        Lean proof construction, the module port, statement preparation
+        and automated verification under human research direction.
+  notes: This comparison has no native evaluation of numerical certificates.
+review:
+  status: agent-reviewed
+  notes: We ran local checks on all eight statements. See Verification.log for their scope. No external review or registration is claimed.
+status:
+  scope: Unrestricted 1.85998001 rounding and Cut LP gap bounds, analytic 1.88 proof, general rounding theorem, strict barrier and checker soundness. Excludes the separate running-time proof and the sharper numerical certificate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - {declaration: TreeAugmentation.compact_rounding, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: TreeAugmentation.compact_gap, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: TreeAugmentation.binary_rounding, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: TreeAugmentation.analytic_rounding, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: TreeAugmentation.analytic_gap, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: TreeAugmentation.table_rounding, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: TreeAugmentation.table_gap, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: TreeAugmentation.strict_barrier, file: Solution.lean, comparator_config: comparator.json}
+
+fidelity:
+  divergences: >-
+    The compact statements use the original undirected tree cuts and real
+    fractional solutions. Their cost bound includes zero objectives. The
+    table statements prove implications for arbitrary accepted data. The
+    strict barrier applies only to the scalar conditions. The two machine
+    theorems are provided separately on the full-proof branch.
+acknowledgements: >-
+  Jarosław Byrka was supported by Polish National Science Centre grant
+  2020/39/B/ST6/01641. We thank Fabrizio Grandoni and Nathan Klein for
+  valuable discussions that initiated our interest in the Cut LP for WTAP.
