@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TreeAugmentation.compact_rounding",
+    "TreeAugmentation.compact_gap",
+    "TreeAugmentation.binary_rounding",
+    "TreeAugmentation.analytic_rounding",
+    "TreeAugmentation.analytic_gap",
+    "TreeAugmentation.strict_barrier",
+    "TreeAugmentation.table_rounding",
+    "TreeAugmentation.table_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

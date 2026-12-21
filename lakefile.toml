@@ -1,0 +1,40 @@
+name = "wtap"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
+
+[[lean_lib]]
+name = "Uniform"
+
+[[lean_lib]]
+name = "Analytic"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Sharp"
+
+[[lean_lib]]
+name = "ConvexDrop"
+
+[[lean_lib]]
+name = "Quintic"
+
+[[lean_lib]]
+name = "QuarticCore"
+
+[[lean_lib]]
+name = "QuarticData"
+
+[[lean_lib]]
+name = "QuarticBound"
+
+[[lean_lib]]
+name = "Taper"

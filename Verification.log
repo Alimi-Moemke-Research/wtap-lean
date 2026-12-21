@@ -1,0 +1,34 @@
+Local replay with mirrors of the pinned dependencies.
+The eight Challenge placeholders define the comparison targets.
+
+info: Solution.lean:174:0: 'TreeAugmentation.binary_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:175:0: 'TreeAugmentation.analytic_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:176:0: 'TreeAugmentation.analytic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:177:0: 'TreeAugmentation.strict_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:178:0: 'TreeAugmentation.table_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:179:0: 'TreeAugmentation.table_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:180:0: 'TreeAugmentation.compact_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:181:0: 'TreeAugmentation.compact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6105 jobs).
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+
+Con-Ron comparison
+con-ron: accepted 9070 declarations, 8 axioms justified by the solution solution.ndjson (34226 declarations accepted) (--verified)
+con-ron: theorem TreeAugmentation.compact_rounding justified by the solution
+con-ron: theorem TreeAugmentation.compact_gap justified by the solution
+con-ron: theorem TreeAugmentation.binary_rounding justified by the solution
+con-ron: theorem TreeAugmentation.analytic_rounding justified by the solution
+con-ron: theorem TreeAugmentation.analytic_gap justified by the solution
+con-ron: theorem TreeAugmentation.strict_barrier justified by the solution
+con-ron: theorem TreeAugmentation.table_rounding justified by the solution
+con-ron: theorem TreeAugmentation.table_gap justified by the solution
+
+Lean4Lean
+checked 34223 declarations
+
+NanoDa
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 35879 declarations with no errors
