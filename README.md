@@ -109,8 +109,8 @@ are ordinary Lean numerals. No external program is required for their validity.
 * **table_gap** converts the same acceptance result to a cost guarantee
   for every feasible real vector and every nonnegative objective.
 
-The Challenge includes the complete arithmetic test so its imports stay within
-Lean and Mathlib. The checker uses consecutive potential rows for intervals of
+The Challenge defines the complete arithmetic test directly.
+The checker uses consecutive potential rows for intervals of
 activation mass. On each clipped cell it bounds a quadratic by checking its
 Bernstein coefficients. A search over suffixes handles all target knots.
 [Sharp/Sound.lean](Sharp/Sound.lean) connects this finite calculation to
@@ -151,11 +151,18 @@ lake build Solution Challenge
 ```
 
 Lean 4.37.0 and the dependency revisions are pinned. The Challenge intentionally
-produces ten placeholder warnings. To export both modules and compare the
-ten theorems, run `bash verify.sh` with `leanexport`, Con-Ron and Lean4Lean
-on the path. Set `WTAP_NANODA=1` to include `nanoda_bin`.
-[Verification.log](Verification.log) records the local replay of these exact
-Lean sources. The registry performs its own build and comparison.
+produces ten placeholder warnings. For a separate local replay with Python 3
+and Bash, run `WTAP_NANODA=1 bash verify.sh`. This exports the ten declarations,
+the permitted axioms and the kernel primitives, prints both SHA-256 digests,
+compares the statements with Con-Ron and rechecks the solution with Lean4Lean
+and NanoDa. Omit `WTAP_NANODA=1` to skip NanoDa.
+
+On Linux with bubblewrap available, `WTAP_COMPARATOR=1` also runs Lake's
+comparator on those exports. For Lake's own sandboxed build and comparison,
+run `lake comparator --config comparator.json` in a fresh checkout before
+creating a `.lake` directory. [Verification.log](Verification.log) records
+the separate local Palomar checks, including how the Challenge was isolated.
+The registry performs its own build and comparison.
 
 ## Acknowledgments
 
